@@ -1,5 +1,9 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { PRODUCTS } from '../data/products';
+import {
+  FREE_SHIPPING_THRESHOLD,
+  PRODUCTS,
+  STANDARD_SHIPPING_FEE,
+} from '../data/products';
 
 const CART_STORAGE_KEY = 'voltcart_cart_v1';
 
@@ -28,7 +32,7 @@ function normalizeCartItem(item) {
     id: matched?.id ?? item.id ?? item.name,
     name: item.name || matched?.name || 'VoltCart Product',
     specs: item.specs || matched?.specs || '',
-    price: Number(item.price ?? matched?.price ?? 0),
+    price: matched?.price ?? Number(item.price ?? 0),
     image: matched?.image ?? item.image ?? PRODUCTS[0].image,
     qty: Math.max(1, Number(item.qty) || 1),
   };
@@ -140,7 +144,8 @@ export function CartProvider({ children }) {
 
   const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const shipping = subtotal === 0 || subtotal >= 100 ? 0 : 9;
+  const shipping =
+    subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
   const total = subtotal + shipping;
 
   return (

@@ -1,9 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
-
-function formatMoney(amount) {
-  return `$${Number(amount).toFixed(2)}`;
-}
+import { formatPrice } from '../../data/products';
 
 function Cartpage() {
   const {
@@ -50,7 +47,7 @@ function Cartpage() {
                   </div>
                   <h2>{item.name}</h2>
                   <p className="cart-item-variant">{item.specs}</p>
-                  <p className="cart-item-price">{formatMoney(item.price * item.qty)}</p>
+                  <p className="cart-item-price">{formatPrice(item.price * item.qty)}</p>
                   <div className="qty-controls" role="group" aria-label={`Quantity for ${item.name}`}>
                     <button
                       type="button"
@@ -87,16 +84,16 @@ function Cartpage() {
 
         <dl className="summary-list">
           <dt>Subtotal</dt>
-          <dd>{formatMoney(subtotal)}</dd>
+          <dd>{formatPrice(subtotal)}</dd>
 
           <dt>Shipping</dt>
-          <dd>{shipping === 0 ? 'Free' : formatMoney(shipping)}</dd>
+          <dd>{shipping === 0 ? 'Free' : formatPrice(shipping)}</dd>
 
           <dt>Estimated tax</dt>
           <dd>Calculated at checkout</dd>
 
           <dt>Estimated total</dt>
-          <dd>{formatMoney(total)}</dd>
+          <dd>{formatPrice(total)}</dd>
         </dl>
 
         <div className="summary-actions">

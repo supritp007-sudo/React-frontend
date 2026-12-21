@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
+import { formatPrice } from '../../data/products';
 import { formatCardNumber, validateFormField } from '../../utils/validation';
 
 const CHECKOUT_FIELDS = ['email', 'fullName', 'address', 'city', 'postalCode', 'cardDetails'];
@@ -13,10 +14,6 @@ const INITIAL_VALUES = {
   postalCode: '',
   cardDetails: '',
 };
-
-function formatMoney(amount) {
-  return `$${Number(amount).toFixed(2)}`;
-}
 
 function Checkoutpage() {
   const { cart, shipping, total, clearCart } = useCart();
@@ -262,21 +259,21 @@ function Checkoutpage() {
                 <dt>
                   {item.name} × {item.qty}
                 </dt>
-                <dd>{formatMoney(item.price * item.qty)}</dd>
+                <dd>{formatPrice(item.price * item.qty)}</dd>
               </div>
             ))
           ) : (
             <div style={{ display: 'contents' }}>
               <dt>No items in cart</dt>
-              <dd>$0.00</dd>
+              <dd>{formatPrice(0)}</dd>
             </div>
           )}
 
           <dt>Shipping</dt>
-          <dd>{shipping === 0 ? 'Free' : formatMoney(shipping)}</dd>
+          <dd>{shipping === 0 ? 'Free' : formatPrice(shipping)}</dd>
 
           <dt>Total</dt>
-          <dd>{formatMoney(total)}</dd>
+          <dd>{formatPrice(total)}</dd>
         </dl>
 
         <button className="btn-primary" type="submit" form="checkout-form">

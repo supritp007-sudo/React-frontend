@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { formatPrice } from '../data/products';
 
 function ProductCard({ product, headingTag = 'h2', useHomeSpecs = false }) {
   const { addToCart, buyNow } = useCart();
@@ -13,7 +14,7 @@ function ProductCard({ product, headingTag = 'h2', useHomeSpecs = false }) {
       </div>
       <Heading>{product.name}</Heading>
       <p className="product-specs">{specsText}</p>
-      <p className="product-price">${product.price.toFixed(2)}</p>
+      <p className="product-price">{formatPrice(product.price)}</p>
       <div className="product-actions">
         <Link
           className="text-link-accent"

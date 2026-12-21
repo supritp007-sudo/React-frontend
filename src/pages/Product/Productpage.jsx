@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ProductCard from '../../Components/ProductCard';
-import { PRODUCTS } from '../../data/products';
+import { formatPrice, PRODUCTS } from '../../data/products';
 
 const CATEGORIES = [
   { id: 'all', label: 'All products', countLabel: 'products' },
@@ -44,7 +44,7 @@ function Productpage() {
 
     return PRODUCTS.filter((product) => {
       const matchesCategory = activeCategory === 'all' || product.category === activeCategory;
-      const searchableText = `${product.name} ${product.specs} $${product.price.toFixed(2)}`;
+      const searchableText = `${product.name} ${product.specs} ${formatPrice(product.price)} ${product.price}`;
       const matchesSearch = !searchRegex || searchRegex.test(searchableText);
       return matchesCategory && matchesSearch;
     });

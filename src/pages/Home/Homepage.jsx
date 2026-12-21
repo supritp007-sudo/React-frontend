@@ -22,7 +22,7 @@ function Homepage() {
 
       <section aria-label="Store highlights">
         <ul>
-          <li>FREE SHIPPING OVER $100</li>
+          <li>FREE SHIPPING OVER RS. 5,000</li>
           <li>1-YEAR WARRANTY</li>
           <li>CURATED FOR EVERYDAY</li>
         </ul>

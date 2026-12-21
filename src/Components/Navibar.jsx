@@ -46,7 +46,7 @@ function Navibar() {
 
   return (
     <header>
-      <p>FREE SHIPPING ON ORDERS OVER $100 / BUILT FOR WHAT’S NEXT</p>
+      <p>FREE SHIPPING ON ORDERS OVER RS. 5,000 / BUILT FOR WHAT’S NEXT</p>
 
       <Link to="/" onClick={closeMenu}>
         <img src={LOGO_IMAGE} alt="VoltCart — Tech & Gadget Store" />
